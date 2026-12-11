@@ -42,12 +42,15 @@
 # (https://github.com/DeepslateQAQ/qq-download-worker), whose 302 hands fetchurl
 # a freshly signed official URL. The pinned hash is still the content hash of
 # the official file. Read the vendor config rather than nixpkgs' sources.nix so
-# a format change there cannot break the record.
+# a format change there cannot break the record. The /latest/ config is
+# CDN-cached; add a nonce and request no-cache so a stale edge cannot pin an
+# installer that has already been removed.
 [qq-x86_64]
 src.cmd = '''
 set -eu
-url=$(curl -fsSL https://qq-web.cdn-go.cn/im.qq.com_new/latest/rainbow/pcConfig.json \
-  | jq -er '.Linux.x64DownloadUrl.deb')
+conf=$(curl -fsSL -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+  "https://qq-web.cdn-go.cn/im.qq.com_new/latest/rainbow/pcConfig.json?t=$(date +%s%N)")
+url=$(printf '%s' "$conf" | jq -er '.Linux.x64DownloadUrl.deb')
 printf 'https://qqdl.aflare.top/%s\n' "${url#https://qqdl.gtimg.cn/}"
 '''
 fetch.url = "$ver"
@@ -55,8 +58,9 @@ fetch.url = "$ver"
 [qq-aarch64]
 src.cmd = '''
 set -eu
-url=$(curl -fsSL https://qq-web.cdn-go.cn/im.qq.com_new/latest/rainbow/pcConfig.json \
-  | jq -er '.Linux.armDownloadUrl.deb')
+conf=$(curl -fsSL -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+  "https://qq-web.cdn-go.cn/im.qq.com_new/latest/rainbow/pcConfig.json?t=$(date +%s%N)")
+url=$(printf '%s' "$conf" | jq -er '.Linux.armDownloadUrl.deb')
 printf 'https://qqdl.aflare.top/%s\n' "${url#https://qqdl.gtimg.cn/}"
 '''
 fetch.url = "$ver"
