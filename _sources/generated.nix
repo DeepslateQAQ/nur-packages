@@ -259,6 +259,24 @@
       sha256 = "sha256-SWxyARNifDea5BQlpfJ07TmNCPJEgSokhQWd2XR9c/c=";
     };
   };
+  wl-longshot = {
+    pname = "wl-longshot";
+    version = "1d9ef89766b6242b1c4bf01020010be246ab0a68";
+    src = fetchFromGitHub {
+      owner = "SHORiN-KiWATA";
+      repo = "wl-longshot";
+      rev = "1d9ef89766b6242b1c4bf01020010be246ab0a68";
+      fetchSubmodules = false;
+      sha256 = "sha256-GIoZv5QzqPMjBEI1ef0ovWGPRc/JE/Grk0yKnNSNsC0=";
+    };
+    cargoLock."Cargo.lock" = {
+      lockFile = ./. + "/sha256-GIoZv5QzqPMjBEI1ef0ovWGPRc_JE_Grk0yKnNSNsC0=/Cargo.lock";
+      outputHashes = {
+
+      };
+    };
+    date = "2026-10-23";
+  };
   xwaylandvideobridge = {
     pname = "xwaylandvideobridge";
     version = "0.5.3";

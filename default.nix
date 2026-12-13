@@ -21,6 +21,7 @@ let
   qq-wayland-fix = pkgs.callPackage ./pkgs/qq-wayland-fix { inherit sources; };
   qqRuntimeEnv = pkgs.callPackage ./pkgs/qq-wayland-fix/runtime-env.nix {
     qqPackage = qq-wayland-fix.passthru.qqBase;
+    stableAudio = qq-wayland-fix.passthru.stableAudio;
   };
 in
 {
@@ -62,6 +63,7 @@ in
   xwaylandvideobridge = pkgs.kdePackages.callPackage ./pkgs/xwaylandvideobridge { inherit sources; };
   rikkahub-desktop = pkgs.callPackage ./pkgs/rikkahub-desktop { inherit bun2nix sources; };
   rikkahub-desktop-bin = pkgs.callPackage ./pkgs/rikkahub-desktop-bin { inherit sources; };
+  wl-longshot = pkgs.callPackage ./pkgs/wl-longshot { inherit sources; };
   # some-qt5-package = pkgs.libsForQt5.callPackage ./pkgs/some-qt5-package { };
   # ...
 }
